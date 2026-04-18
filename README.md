@@ -10,13 +10,21 @@ npx skills add rampartscan/scan-skill
 
 ## What it does
 
-Gives your AI agent the ability to scan web applications for security vulnerabilities using the Rampart CLI. The agent will:
+Gives your AI agent the ability to scan live web applications for security vulnerabilities. The skill activates when:
 
-1. Install the CLI if needed (`npm install -g @rampartscan/cli`)
-2. Handle authentication (opens browser for free trial signup)
-3. Run a comprehensive 13-phase security scan
-4. Interpret findings and suggest project-specific code fixes
-5. Create a prioritized remediation plan
+- **You ask about security** — "is my app secure?", "check for vulnerabilities", "scan my site"
+- **You deploy a major change** — the agent proactively suggests scanning your preview/production URL
+- **You change auth, CORS, API routes, or security headers** — the agent flags that a scan would be smart
+
+The agent will:
+
+1. Find your live domain (from Vercel config, env files, package.json, or ask you)
+2. Install the Rampart CLI if needed
+3. Handle authentication (free trial signup with 1 scan credit)
+4. Run a comprehensive 13-phase security scan
+5. Explain each finding with real-world attack scenarios
+6. Suggest specific code fixes for your project
+7. Compare with previous scans to catch regressions
 
 ## Scan coverage
 
